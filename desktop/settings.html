@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>ncoreflix · Beállítások</title>
+  <link rel="stylesheet" href="settings.css">
+  <script type="module" src="settings.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="brand">ncore<span>flix</span></span>
+      <h1 id="title">Beállítások</h1>
+      <p id="intro"></p>
+    </header>
+
+    <div class="imports">
+      <button id="import-env" type="button">Importálás .env fájlból</button>
+      <button id="import-catalog" type="button" hidden>SQLite-katalógus importálása</button>
+    </div>
+    <p id="import-status" class="hint" role="status" hidden></p>
+
+    <form id="settings" autocomplete="off">
+      <fieldset>
+        <legend>nCore</legend>
+        <label for="cookie">A bejelentkezett kérés teljes Cookie fejléce</label>
+        <input id="cookie" name="NCORE_COOKIE" type="password" maxlength="8192" spellcheck="false">
+        <p class="hint">A böngésző Hálózat paneljén keresd a bejelentkezett <code>torrents.php</code> kérés Cookie fejlécét.</p>
+        <details id="separate-cookies">
+          <summary>A nick és pass sütik megadása külön</summary>
+          <div class="pair">
+            <div><label for="nick">nick süti</label><input id="nick" name="NCORE_USER" maxlength="8192" spellcheck="false"></div>
+            <div><label for="pass">pass süti</label><input id="pass" name="NCORE_PASS" type="password" maxlength="8192" spellcheck="false"></div>
+          </div>
+          <p class="hint">A külön mezők akkor érvényesek, ha a teljes Cookie fejléc mezője üres.</p>
+        </details>
+      </fieldset>
+      <fieldset>
+        <legend>Filmadatok</legend>
+        <label for="mdblist">MDBList API-kulcs</label>
+        <input id="mdblist" name="MDBLIST_API_KEY" type="password" maxlength="8192" spellcheck="false">
+        <p class="hint">Rotten Tomatoes, előzetesek és a Hamarosan fül. <a href="https://mdblist.com/preferences/" target="_blank" rel="noopener">MDBList-beállítások ↗</a></p>
+        <label for="tmdb">TMDB Read Access Token</label>
+        <input id="tmdb" name="TMDB_READ_TOKEN" type="password" maxlength="8192" spellcheck="false">
+        <p class="hint">Opcionális. Magyar filmcímekhez és további képekhez.</p>
+      </fieldset>
+
+      <p id="error" class="error" role="alert" hidden></p>
+      <footer>
+        <button id="cancel" type="button" hidden>Mégse</button>
+        <button id="demo" type="button" hidden>Demó indítása</button>
+        <button id="save" class="primary" type="submit">Mentés</button>
+      </footer>
+    </form>
+  </main>
+</body>
+</html>

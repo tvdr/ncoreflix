@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>ncoreflix · HD filmkatalógus</title>
+  <link rel="icon" type="image/png" href="/art/icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="/" aria-label="ncoreflix kezdőlap">
+        <span class="brand-icon" aria-hidden="true"><i class="icon-film"></i></span>
+        <span>ncore<span class="brand-accent">flix</span></span>
+      </a>
+      <nav aria-label="Főmenü">
+        <a class="nav-item" id="catalog-nav" href="#katalogus" aria-current="page">Katalógus</a>
+        <a class="nav-item" id="upcoming-nav" href="#hamarosan">Hamarosan <span class="nav-count" id="favorite-count" hidden></span></a>
+        <button class="nav-item" id="desktop-settings" type="button" hidden>Beállítások</button>
+      </nav>
+      <span class="source" id="source" hidden></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <aside class="favorite-alert" id="favorite-alert" hidden>
+      <span id="favorite-message" role="status"></span>
+      <a class="text-link" id="favorite-alert-link" href="#hamarosan">Kedvenceim →</a>
+    </aside>
+    <div id="catalog-view">
+    <section class="hero" aria-labelledby="hero-title" id="hero" hidden>
+      <img class="hero-art" id="hero-art" alt="" hidden>
+      <div class="hero-copy">
+        <span class="hero-label"><span aria-hidden="true">✦</span> Kiemelt film</span>
+        <h2 id="hero-title"></h2>
+        <p id="hero-meta" class="hero-meta" hidden></p>
+        <p id="hero-description" class="hero-description" hidden></p>
+        <button class="primary-button" id="hero-details" type="button">Változatok megtekintése <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section class="catalog" id="katalogus" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <div>
+          <h1 id="catalog-title">HD filmkatalógus</h1>
+          <p>Egy kártyán a film különböző kiadásai.</p>
+        </div>
+        <output class="result-count" id="result-count" aria-live="polite"></output>
+      </div>
+
+      <div class="year-toolbar">
+        <div class="year-controls" role="group" aria-label="Katalógus éve">
+          <button id="older-year" type="button" aria-label="Előző év">←</button>
+          <select id="year" aria-label="Katalógus éve"></select>
+          <button id="newer-year" type="button" aria-label="Következő év">→</button>
+        </div>
+        <p class="sync-status" id="sync-status" role="status"></p>
+        <button class="secondary-button" id="refresh" type="button" hidden>Frissítés <span aria-hidden="true">↻</span></button>
+      </div>
+
+      <form class="toolbar" id="filters" role="search" aria-label="Keresés a katalógusban">
+        <label class="search-field">
+          <i class="icon-search" aria-hidden="true"></i>
+          <input type="search" id="search" placeholder="Filmcím vagy IMDb-azonosító" aria-label="Filmcím vagy IMDb-azonosító" maxlength="160" autocomplete="off">
+        </label>
+        <div class="language-tabs" role="group" aria-label="Nyelv">
+          <button type="button" data-language="" aria-pressed="true">Összes</button>
+          <button type="button" data-language="hu" aria-pressed="false">Magyar</button>
+          <button type="button" data-language="en" aria-pressed="false">Angol</button>
+        </div>
+        <label class="select-field">
+          <select id="quality" aria-label="Felbontás">
+            <option value="">Felbontás</option>
+            <option value="2160p">4K · 2160p</option>
+            <option value="1080p">Full HD · 1080p</option>
+            <option value="1080i">Full HD · 1080i</option>
+            <option value="720p">HD · 720p</option>
+          </select>
+        </label>
+        <label class="select-field sort-field">
+          <select id="sort" aria-label="Rendezés">
+            <option value="">Katalógussorrend</option>
+            <option value="year">Legújabb filmek</option>
+            <option value="name">Cím szerint</option>
+          </select>
+        </label>
+      </form>
+
+      <p class="ratings-setup" id="ratings-setup" hidden>Rotten Tomatoes-pontszámokhoz <a href="https://mdblist.com/preferences/" target="_blank" rel="noopener noreferrer">MDBList API-kulcs</a> szükséges.</p>
+      <p class="catalog-status" id="catalog-status" role="status"></p>
+      <div class="film-grid" id="film-grid"></div>
+      <div class="list-actions">
+        <button class="secondary-button" id="more" type="button" hidden>További filmek <span aria-hidden="true">↓</span></button>
+        <button class="secondary-button" id="retry" type="button" hidden>Próbáld újra</button>
+      </div>
+    </section>
+    </div>
+
+    <section class="catalog upcoming" id="hamarosan" aria-labelledby="upcoming-title" hidden>
+      <div class="catalog-heading">
+        <div>
+          <h1 id="upcoming-title">Hamarosan</h1>
+          <p>Jelöld meg, melyik filmet várod. Szólunk, ha szinkron után elérhető az nCore-on.</p>
+        </div>
+      </div>
+      <div class="upcoming-toolbar">
+        <label class="search-field">
+          <i class="icon-search" aria-hidden="true"></i>
+          <input type="search" id="upcoming-search" placeholder="Keresés a filmek között" aria-label="Keresés a bejelentett filmek között">
+        </label>
+        <div class="language-tabs" role="group" aria-label="Bejelentett filmek nézete">
+          <button type="button" id="upcoming-all" aria-pressed="true">Bejelentett filmek</button>
+          <button type="button" id="upcoming-saved" aria-pressed="false">Kedvenceim</button>
+        </div>
+      </div>
+      <p id="upcoming-status" class="catalog-status" role="status"></p>
+      <button class="secondary-button" id="upcoming-retry" type="button" hidden>Próbáld újra</button>
+      <div class="film-grid upcoming-grid" id="upcoming-grid"></div>
+    </section>
+    <footer class="footer" aria-label="Források">
+      <span>ncoreflix</span>
+      <small lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</small>
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">
+        <img src="/art/tmdb.png" alt="The Movie Database" width="33" height="24" loading="lazy">
+      </a>
+    </footer>
+  </main>
+
+  <dialog id="film-dialog" aria-labelledby="detail-title">
+    <div class="dialog-inner">
+      <form method="dialog"><button class="close-button" autofocus aria-label="Bezárás">×</button></form>
+      <div class="detail-header">
+        <div class="detail-poster" id="detail-poster"></div>
+        <div class="detail-copy">
+          <h2 id="detail-title"></h2>
+          <p id="detail-meta" class="detail-meta"></p>
+          <a id="detail-rating" class="rating-badge detail-rating" target="_blank" rel="noopener noreferrer" hidden></a>
+          <p id="detail-overview" class="detail-overview" hidden></p>
+          <div class="detail-actions">
+            <button id="detail-trailer-button" class="secondary-button" type="button" aria-controls="detail-trailer" aria-expanded="false" hidden>Előzetes <span aria-hidden="true">▷</span></button>
+            <a id="detail-imdb" class="text-link" target="_blank" rel="noopener noreferrer" hidden>IMDb ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="detail-trailer" id="detail-trailer" hidden>
+        <div class="trailer-player" id="trailer-player"></div>
+        <a id="trailer-watch" class="text-link" target="_blank" rel="noopener noreferrer">Megnyitás a YouTube-on ↗</a>
+      </div>
+      <div class="detail-versions">
+        <div class="versions-heading">
+          <h3>Elérhető változatok</h3>
+          <span id="detail-count"></span>
+        </div>
+        <p id="detail-status" class="detail-status" role="status" hidden></p>
+        <div class="version-list" id="version-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <template id="film-template">
+    <article class="film">
+      <button class="film-button" type="button">
+        <span class="film-art">
+          <span class="poster-fallback" aria-hidden="true"><i class="icon-film"></i></span>
+          <span class="quality-tag"></span>
+          <span class="rating-badge card-rating" hidden></span>
+        </span>
+        <span class="film-title"></span>
+        <span class="film-meta"><span class="film-year"></span><span class="film-versions"></span></span>
+      </button>
+    </article>
+  </template>
+  <template id="upcoming-template">
+    <article class="upcoming-card">
+      <div class="film-art">
+        <span class="poster-fallback" aria-hidden="true"><i class="icon-film"></i></span>
+        <button class="favorite-toggle" type="button" aria-pressed="false"></button>
+      </div>
+      <a class="film-title upcoming-film-title" target="_blank" rel="noopener noreferrer"></a>
+      <p class="film-meta upcoming-date"></p>
+      <p class="upcoming-available" hidden></p>
+      <button type="button" class="secondary-button open-available" hidden>Kiadások →</button>
+    </article>
+  </template>
+</body>
+</html>

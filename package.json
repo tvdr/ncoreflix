@@ -1,0 +1,35 @@
+{
+  "name": "ncoreflix",
+  "version": "0.1.0",
+  "description": "Local HD film catalog with an Electron desktop app, SQLite caching, and a watchlist for upcoming movies.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tvdr/ncoreflix.git"
+  },
+  "homepage": "https://github.com/tvdr/ncoreflix#readme",
+  "bugs": {
+    "url": "https://github.com/tvdr/ncoreflix/issues"
+  },
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "desktop/main.js",
+  "keywords": ["electron", "film-catalog", "sqlite", "ncore", "mdblist"],
+  "files": ["desktop/", "public/", "scripts/", "server/", "test/", ".env.example"],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite server/index.js",
+    "test": "node --experimental-sqlite --test",
+    "desktop": "electron .",
+    "package:mac": "node scripts/package-mac.js"
+  },
+  "dependencies": {
+    "cheerio": "1.1.2"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "45.5.0"
+  }
+}
